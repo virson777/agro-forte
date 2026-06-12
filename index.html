@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* ==========================================================================
+           1. CONFIGURAÇÕES GERAIS E PALETA DE CORES (CSS)
+           ========================================================================== */
+        :root {
+            --verde-escuro: #1b4332;
+            --verde-principal: #2d6a4f;
+            --verde-claro: #52b788;
+            --dourado-safra: #d4af37;
+            --branco-neve: #f8f9fa;
+            --cinza-texto: #495057;
+            --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--fonte-principal);
+        }
+
+        body {
+            background-color: #f4f7f5;
+            color: var(--cinza-texto);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           2. ESTILIZAÇÃO DO HEADER (TOPO DA PÁGINA)
+           ========================================================================== */
+        header {
+            background: linear-gradient(135deg, var(--verde-escuro), var(--verde-principal));
+            color: var(--branco-neve);
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--dourado-safra);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--verde-claro);
+            font-weight: 300;
+        }
+
+        /* ==========================================================================
+           3. ESTRUTURA DO CONTEÚDO PRINCIPAL (LAYOUT)
+           ========================================================================== */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Seção do Texto Dissertativo */
+        .texto-artigo {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--verde-principal);
+        }
+
+        .texto-artigo h2 {
+            color: var(--verde-escuro);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .texto-artigo p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+            color: var(--cinza-texto);
+        }
+
+        /* ==========================================================================
+           4. PAINEL DO QUIZZ INTERATIVO
+           ========================================================================== */
+        .painel-interativo {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .instrucao {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--verde-principal);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Abas de Navegação */
+        .abas-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .aba-btn {
+            flex: 1;
+            padding: 0.8rem;
+            background-color: #e9ecef;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--verde-principal);
+            transition: all 0.3s ease;
+        }
+
+        .aba-btn.ativa, .aba-btn:hover {
+            background-color: var(--verde-principal);
+            color: white;
+        }
+
+        /* Caixa onde o Quizz acontece */
+        .display-dados {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .display-dados h3 {
+            color: var(--verde-escuro);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .pergunta-texto {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: #333;
+        }
+
+        /* Opções de Resposta do Quizz */
+        .opcoes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .opcao-btn {
+            background: white;
+            border: 1px solid #ced4da;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .opcao-btn:hover {
+            border-color: var(--verde-claro);
+            background-color: #f1f9f5;
+        }
+
+        /* Feedback visual das respostas */
+        .opcao-btn.correta {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .opcao-btn.errada {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+        }
+
+        /* Botão para avançar ou reiniciar */
+        .acao-btn {
+            background-color: var(--dourado-safra);
+            color: var(--verde-escuro);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            align-self: flex-end;
+            transition: background 0.2s;
+        }
+
+        .acao-btn:hover {
+            background-color: #c29d2b;
+        }
+
+        .resultado-texto {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            font-weight: bold;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--verde-escuro);
+            color: var(--branco-neve);
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Agro Forte, Futuro Sustentável</h1>
+        <p>O Equilíbrio Essencial entre a Produção Global e a Preservação Ambiental</p>
+    </header>
+
+    <main class="container">
+        
+        <article class="texto-artigo">
+            <h2>Engrenagens Indissociáveis</h2>
+            <p>A consolidação do Brasil como potência agrícola estabelece uma relação de mútua dependência entre o desenvolvimento econômico e a preservação ambiental. O agronegócio responde por cerca de 24% do PIB nacional, posicionando o país como o maior exportador global de commodities essenciais, como a soja e o café. Esse cenário demonstra que a liderança no setor não demanda a expansão sobre áreas nativas, mas sim a otimização de terras já existentes para alimentar a população mundial.</p>
+            <p>Esse crescimento vertical é viabilizado pela tecnologia e por práticas sustentáveis que impulsionam a safra nacional. Métodos como a agricultura de precisão, o uso de bioinsumos e a Integração Lavoura-Pecuária-Floresta (ILPF) elevam a produtividade ao mesmo tempo em que mitigam os impactos ecológicos. Essas inovações promovem o sequestro de carbono, protegem os recursos hídricos e recuperam solos degradados.</p>
+            <p>Diante de um mercado internacional exigente, a responsabilidade socioambiental tornou-se um critério obrigatório de competitividade. Conclui-se que a solidez do campo e a sustentabilidade são engrenagens indissociáveis para assegurar a resiliência ecológica do planeta.</p>
+        </article>
+
+        <section class="painel-interativo">
+            <div>
+                <p class="instrucao">➔ Escolha uma categoria para testar seus conhecimentos</p>
+                
+                <div class="abas-container">
+                    <button id="btn-economia" class="aba-btn ativa" onclick="iniciarQuizz('economia')">Economia</button>
+                    <button id="btn-tecnologia" class="aba-btn" onclick="iniciarQuizz('tecnologia')">Tecnologia</button>
+                    <button id="btn-preservacao" class="aba-btn" onclick="iniciarQuizz('preservacao')">Preservação</button>
+                </div>
+
+                <div id="dadosPainel" class="display-dados">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 - Consciência no Campo. Desenvolvimento Sustentável.</p>
+    </footer>
+
+    <script>
+        // Banco de dados contendo perguntas bem elaboradas sobre cada tema
+        const perguntasQuizz = {
+            economia: [
+                {
+                    pergunta: "Qual é o peso aproximado do agronegócio no PIB brasileiro mencionado no texto?",
+                    opcoes: ["Cerca de 10%", "Cerca de 24%", "Mais de 50%", "Aproximadamente 5%"],
+                    correta: 1
+                },
+                {
+                    pergunta: "O Brasil ocupa qual posição mundial na exportação de commodities como soja e café?",
+                    opcoes: ["Segundo maior exportador", "Terceiro lugar", "Maior exportador global", "Quinto lugar"],
+                    correta: 2
+                }
+            ],
+            tecnologia: [
+                {
+                    pergunta: "O que caracteriza o chamado 'crescimento vertical' na agricultura moderna?",
+                    opcoes: ["Aumentar a área desmatada para plantar mais", "Produzir mais na mesma área usando tecnologia", "Plantar apenas árvores muito altas", "Cultivar alimentos em prédios espelhados"],
+                    correta: 1
+                },
+                {
+                    pergunta: "Qual dessas tecnologias é voltada diretamente para a redução de defensivos químicos?",
+                    opcoes: ["Tratores mecânicos pesados", "Bioinsumos", "Sistemas de irrigação por inundação", "Sementes tradicionais"],
+                    correta: 1
+                }
+            ],
+            preservacao: [
+                {
+                    pergunta: "O que significa a sigla ILPF dentro das práticas de conservação do campo?",
+                    opcoes: ["Indústria de Lavoura e Produtos Fertilizantes", "Irrigação de Lavouras Próximas a Florestas", "Integração Lavoura-Pecuária-Floresta", "Instalação de Lavouras com Proteção de Fontes"],
+                    correta: 2
+                },
+                {
+                    pergunta: "Por que a preservação ambiental passou a ser considerada um ativo estratégico para o agro?",
+                    opcoes: ["Porque o mercado externo exige responsabilidade e as safras dependem do equilíbrio do clima", "Porque reduz os lucros imediatos do produtor", "Porque torna os produtos mais baratos para o mercado interno", "Apenas para cumprir exigências burocráticas locais"],
+                    correta: 0
+                }
+            ]
+        };
+
+        // Variáveis de controle de estado do Quizz
+        let categoriaAtual = 'economia';
+        let perguntaAtualIndex = 0;
+        let pontuacao = 0;
+        let respondido = false;
+
+        // Inicia o quizz automaticamente na primeira aba ao carregar a página
+        window.onload = function() {
+            iniciarQuizz('economia');
+        };
+
+        // Função chamada sempre que uma nova aba for clicada
+        function iniciarQuizz(categoria) {
+            categoriaAtual = categoria;
+            perguntaAtualIndex = 0;
+            pontuacao = 0;
+            respondido = false;
+
+            // Gerencia as classes ativas dos botões das abas
+            document.querySelectorAll('.aba-btn').forEach(btn => btn.classList.remove('ativa'));
+            if(categoria === 'economia') document.getElementById('btn-economia').classList.add('ativa');
+            if(categoria === 'tecnologia') document.getElementById('btn-tecnologia').classList.add('ativa');
+            if(categoria === 'preservacao') document.getElementById('btn-preservacao').classList.add('ativa');
+
+            carregarPergunta();
+        }
+
+        // Monta a estrutura HTML da pergunta na tela
+        function carregarPergunta() {
+            respondido = false;
+            const dados = perguntasQuizz[categoriaAtual][perguntaAtualIndex];
+            const painel = document.getElementById('dadosPainel');
+
+            // Determina o nome elegante da categoria
+            const nomesCategoria = { economia: "Economia", tecnologia: "Tecnologia", preservacao: "Preservação" };
+
+            let opcoesHtml = "";
+            dados.opcoes.forEach((opcao, index) => {
+                opcoesHtml += `<button class="opcao-btn" onclick="verificarResposta(${index}, this)">${opcao}</button>`;
+            });
+
+            painel.innerHTML = `
+                <div>
+                    <h3>Desafio: ${nomesCategoria[categoriaAtual]}</h3>
+                    <p class="pergunta-texto">Questão ${perguntaAtualIndex + 1}: ${dados.pergunta}</p>
+                    <div class="opcoes-container">
+                        ${opcoesHtml}
+                    </div>
+                </div>
+                <div id="areaAcao" style="display: flex; justify-content: space-between; align-items: center;">
+                    <small>Pontos: ${pontuacao}</small>
+                </div>
+            `;
+        }
+
+        // Valida se o clique do usuário foi correto ou incorreto
+        function verificarResposta(indexSelecionado, elementoClicado) {
+            if (respondido) return; // Evita que o usuário mude a resposta após responder
+            respondido = true;
+
+            const dados = perguntasQuizz[categoriaAtual][perguntaAtualIndex];
+            const botoesOpcao = document.querySelectorAll('.opcao-btn');
+
+            if (indexSelecionado === dados.correta) {
+                elementoClicado.classList.add('correta');
+                pontuacao++;
+            } else {
+                elementoClicado.classList.add('errada');
+                // Mostra a correta para o usuário aprender
+                botoesOpcao[dados.correta].classList.add('correta');
+            }
+
+            // Cria o botão de avançar dinamicamente após a escolha
+            const areaAcao = document.getElementById('areaAcao');
+            const ehUltima = perguntaAtualIndex === perguntasQuizz[categoriaAtual].length - 1;
+            
+            const btnProximo = document.createElement('button');
+            btnProximo.className = 'acao-btn';
+            btnProximo.innerText = ehUltima ? "Ver Resultado" : "Próxima Questão";
+            btnProximo.onclick = avançarQuizz;
+            
+            areaAcao.appendChild(btnProximo);
+        }
+
+        // Controla o fluxo de telas (próxima pergunta ou tela de pontuação final)
+        function avançarQuizz() {
+            const totalPerguntas = perguntasQuizz[categoriaAtual].length;
+            
+            if (perguntaAtualIndex < totalPerguntas - 1) {
+                perguntaAtualIndex++;
+                carregarPergunta();
+            } else {
+                exibirResultadoFinal();
+            }
+        }
+
+        // Mostra o encerramento do quiz com opção de tentar novamente
+        function exibirResultadoFinal() {
+            const painel = document.getElementById('dadosPainel');
+            const total = perguntasQuizz[categoriaAtual].length;
+
+            painel.innerHTML = `
+                <div style="text-align: center; margin: auto 0;">
+                    <h3>Quizz Concluído!</h3>
+                    <p class="resultado-texto">Você acertou ${pontuacao} de ${total} perguntas.</p>
+                    <p>${pontuacao === total ? "Excelente! Você conhece muito sobre o equilíbrio sustentável do campo! 🌾" : "Bom esforço! Que tal ler o texto ao lado e tentar mais uma vez?"}</p>
+                </div>
+                <button class="acao-btn" style="align-self: center;" onclick="iniciarQuizz('${categoriaAtual}')">Refazer Quizz</button>
+            `;
+        }
+    </script>
+</body>
+</html>
